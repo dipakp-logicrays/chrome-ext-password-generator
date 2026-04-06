@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Generator</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+      <h1>Password Generator</h1>
+      <p class="header-subtitle">Generate secure passwords instantly</p>
+    </header>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" data-tab="generator">Generator</button>
+      <button class="tab" data-tab="history">History</button>
+    </div>
+
+    <!-- Generator Tab -->
+    <div id="generatorTab" class="tab-content active">
+      <!-- Password Display Card -->
+      <div class="card password-card">
+        <div class="password-display">
+          <input type="text" id="passwordOutput" readonly aria-label="Generated password">
+          <button id="regenerateBtn" class="icon-btn" title="Regenerate">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"/>
+              <polyline points="1 20 1 14 7 14"/>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+            </svg>
+          </button>
+          <button id="copyBtn" class="icon-btn copy-btn" title="Copy to clipboard">
+            <svg class="copy-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <svg class="check-icon hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </button>
+        </div>
+        <div class="strength-bar-container">
+          <div class="strength-bar" id="strengthBar"></div>
+        </div>
+        <div class="strength-label" id="strengthLabel">Strong</div>
+      </div>
+
+      <!-- Settings Card -->
+      <div class="card settings-card">
+        <div class="setting-row length-row">
+          <label class="setting-label">Password Length <span id="lengthValue" class="length-value">16</span></label>
+          <input type="range" id="lengthSlider" min="4" max="64" value="16" class="length-slider">
+        </div>
+
+        <div class="setting-divider"></div>
+
+        <label class="setting-label">Characters Used</label>
+        <div class="checkbox-group">
+          <label class="checkbox-item">
+            <input type="checkbox" id="optUppercase" checked>
+            <span class="checkmark"></span>
+            <span>Uppercase (A-Z)</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" id="optLowercase" checked>
+            <span class="checkmark"></span>
+            <span>Lowercase (a-z)</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" id="optDigits" checked>
+            <span class="checkmark"></span>
+            <span>Digits (0-9)</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" id="optSymbols" checked>
+            <span class="checkmark"></span>
+            <span>Symbols (!@#$%^&*)</span>
+          </label>
+        </div>
+
+        <div class="setting-divider"></div>
+
+        <div class="exclude-row">
+          <label class="setting-label" for="excludeChars">Exclude Characters</label>
+          <input type="text" id="excludeChars" class="text-input" placeholder="e.g. 0O1lI">
+        </div>
+      </div>
+
+      <!-- Generate Button -->
+      <div class="action-area">
+        <button id="generateCopyBtn" class="btn btn-primary btn-full">Generate & Copy</button>
+      </div>
+    </div>
+
+    <!-- History Tab -->
+    <div id="historyTab" class="tab-content">
+      <div id="historyList" class="history-list">
+        <!-- History entries rendered here -->
+      </div>
+      <div id="historyEmpty" class="card empty-state">
+        <div class="empty-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+        </div>
+        <p>No passwords generated yet</p>
+        <p class="empty-hint">Generated passwords will appear here</p>
+      </div>
+      <div id="historyActions" class="history-actions hidden">
+        <button id="deleteAllBtn" class="btn btn-danger btn-full">Delete All</button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Password Generator v1.0</p>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

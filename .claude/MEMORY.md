@@ -1,0 +1,1 @@
+- [Plan](plans/password-generator-chrome-extension.md) — Full implementation plan for Password Generator Chrome Extension
